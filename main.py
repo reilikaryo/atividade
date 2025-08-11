@@ -1,53 +1,49 @@
-# import pandas as pd
+from sistema import Sistema
 
 # classe principal do sistema
 class Main:
     #classe que executará as funções principais
     def __init__(opcao):
+        sistema = Sistema()
         while True:
-            opcao = int(input("Selecione o que deseja:\n"
-            "1 - Cadastrar um novo cliente\n"
-            "2 - Buscar cliente\n"
-            "3 - Adicionar pedidos a Clientes\n"
-            "4 - Adicionar produtos\n"
-            "5 - Editar produtos\n"
-            "6 - Remover clientes\n"
-            "7 - Remover produtos\n"
-            "8 - Remover pedido\n"
-            "9 - Sair do programa\n"))
+            try:
+                opcao = int(input("Selecione o que deseja:\n"
+                "1 - Cadastrar um novo cliente\n"
+                "2 - Buscar cliente\n"
+                "3 - Adicionar pedidos a Clientes\n"
+                "4 - Adicionar produtos\n"
+                "5 - Editar produtos\n"
+                "6 - Remover clientes\n"
+                "7 - Remover produtos\n"
+                "8 - Remover pedido\n"
+                "9 - Sair do programa\n"
+                ).strip())
+            except ValueError:
+                print("Digite um número válido")
+                continue
+
             match opcao:
                 case 1:
-                    # Cadastro
-                    pass
+                    sistema.cadastrar_clientes()
                 case 2:
-                    # Buscar cliente
-                    pass
+                    sistema.buscar_cliente()
                 case 3:
-                    # Adicionar pedidos
-                    pass
+                    sistema.adicionar_pedido()
                 case 4:
-                    # Adicionar produtos
-                    pass
+                    sistema.adicionar_produto()
                 case 5:
-                    # Editar produtos
-                    pass
+                    sistema.editar_produto()
                 case 6:
-                    # Remover cliente
-                    pass
+                    sistema.remover_cliente()
                 case 7:
-                    # Remover produto
-                    pass
+                    sistema.remover_produto()
                 case 8:
-                    # Remover pedido
-                    pass
+                    sistema.remover_pedido()
                 case 9:
                     print('Programa finalizado!')
+                    break
                 case _:
                     print("Selecione uma opção válida!")
-                
-            if opcao == 9:
-                break
-
 
 
 
